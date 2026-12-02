@@ -1,6 +1,6 @@
 # Trabalho 4 — API de notificações de votação
 
-O serviço de notificações do Trabalho 3 é disponibilizado por uma API REST em Java com Javalin. O intermediário central continua responsável pelas assinaturas e pela distribuição de avisos. As instruções de compilação e execução estão no [guia de execução](README-EXECUCAO.md).
+O serviço é disponibilizado por uma API REST em Java com Javalin. As instruções de compilação e execução estão no [guia de execução](comandos.md).
 
 ## Funcionamento
 
