@@ -1,4 +1,4 @@
-10;Ana Lima;PARTIDO A
-20;Bruno Souza;PARTIDO B
-30;Carla Dias;PARTIDO C
-40;Diego Rocha;PARTIDO D
+turma;10;Ana Lima;PARTIDO A
+turma;20;Bruno Souza;PARTIDO B
+diretoria;30;Carla Dias;PARTIDO C
+diretoria;40;Diego Rocha;PARTIDO D
