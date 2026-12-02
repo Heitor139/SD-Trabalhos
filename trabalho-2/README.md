@@ -6,13 +6,13 @@ O Trabalho 2 solicita reimplementar a questao 4 do Trabalho 1. A questao 4 distr
 
 As chamadas seguem o protocolo requisicao-resposta da secao 5.2. Cada mensagem serializada contem:
 
-| Campo | Tipo | Uso na implementacao |
-|---|---|---|
-| `messageType` | `int` (`0=Request`, `1=Reply`) | Distingue requisicao e resposta. |
-| `requestId` | `int` | Correlaciona cada resposta com a requisicao correspondente. |
-| `objectReference` | `RemoteObjectRef` | Identifica host, porta e nome do objeto remoto. |
-| `methodId` | `int` | Seleciona a operacao remota. |
-| `arguments` | `byte[]` | Contem os argumentos ou o resultado serializado. |
+| Campo             | Tipo                           | Uso na implementacao                                        |
+| ----------------- | ------------------------------ | ----------------------------------------------------------- |
+| `messageType`     | `int` (`0=Request`, `1=Reply`) | Distingue requisicao e resposta.                            |
+| `requestId`       | `int`                          | Correlaciona cada resposta com a requisicao correspondente. |
+| `objectReference` | `RemoteObjectRef`              | Identifica host, porta e nome do objeto remoto.             |
+| `methodId`        | `int`                          | Seleciona a operacao remota.                                |
+| `arguments`       | `byte[]`                       | Contem os argumentos ou o resultado serializado.            |
 
 O cliente executa `doOperation`, empacota os argumentos, envia a mensagem ao endpoint RMI e aguarda a resposta. O endpoint do servidor recebe a requisicao, decodifica os argumentos, seleciona o metodo e devolve uma mensagem `Reply`. No sentido inverso, cada cliente exporta um endpoint de callback e o servidor invoca nele a operacao de recebimento de mensagem.
 
@@ -28,13 +28,13 @@ As classes `Notificacao` e `Alerta` especializam `Mensagem`; atualizacoes usam d
 
 ## Operacoes remotas
 
-| ID | Operacao | Descricao |
-|---:|---|---|
-| 1 | `ENTRAR_GRUPO` | Registra o identificador e a referencia remota do cliente. |
-| 2 | `SAIR_GRUPO` | Remove o cliente do grupo. |
-| 3 | `ENVIAR_NOTIFICACAO` | Distribui uma mensagem aos clientes registrados. |
-| 4 | `LISTAR_CLIENTES` | Retorna os identificadores registrados. |
-| 5 | `RECEBER_MENSAGEM` | Callback remoto que exibe a mensagem no cliente. |
+|  ID | Operacao             | Descricao                                                  |
+| --: | -------------------- | ---------------------------------------------------------- |
+|   1 | `ENTRAR_GRUPO`       | Registra o identificador e a referencia remota do cliente. |
+|   2 | `SAIR_GRUPO`         | Remove o cliente do grupo.                                 |
+|   3 | `ENVIAR_NOTIFICACAO` | Distribui uma mensagem aos clientes registrados.           |
+|   4 | `LISTAR_CLIENTES`    | Retorna os identificadores registrados.                    |
+|   5 | `RECEBER_MENSAGEM`   | Callback remoto que exibe a mensagem no cliente.           |
 
 ## Requisitos de modelagem
 

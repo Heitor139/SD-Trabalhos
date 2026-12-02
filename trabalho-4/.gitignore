@@ -1,0 +1,3 @@
+servidor/target/
+servidor/dados/estado.bin
+servidor/dados/estado-*.tmp
